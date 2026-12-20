@@ -17,7 +17,7 @@ export default function Services() {
       <div className="about reveal">
         <p className="head">I care how it looks and how it works.</p>
         <div className="about-text">
-          <p>I'm a software engineer from Karachi (BS Software Engineering, Usman Institute of Technology, 2025) who spends most days on brand and graphic design for businesses like Vanity Salon &amp; Spa.</p>
+          <p>I'm a graphic designer and software engineer with a BS in Software Engineering from Usman Institute of Technology (NED University), 2025. I design brand identities, packaging and social media, and build the websites that bring them together.</p>
           <p>Working on both sides means fewer hand-off gaps: I know what a design needs to be buildable, and what a build needs to feel good.</p>
         </div>
       </div>

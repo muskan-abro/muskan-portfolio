@@ -110,7 +110,7 @@ export const designs = [
 export const services = [
   {
     title: 'Brand & graphic design',
-    text: 'Logos, brand identities, social media creatives and print for salons, academies and small businesses.',
+    text: 'Brand identities, logos, packaging, social media and print design across industries.',
     tools: 'Illustrator · Figma · Canva',
   },
   {

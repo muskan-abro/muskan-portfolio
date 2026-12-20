@@ -344,3 +344,10 @@ button, input, textarea { font: inherit; }
   .thanks { padding: 8px 0; gap: 12px; }
   .thanks-char { width: 110px; }
 }
+
+/* Stacked cards: never taller than the screen, so the bottom isn't cut off while stacking. */
+.proj-shot img { max-height: calc(100vh - 250px); }
+@media (max-height: 820px) {
+  .proj { padding: 20px 24px; gap: 24px; }
+  .proj-info { gap: 10px; }
+}

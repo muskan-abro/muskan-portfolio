@@ -33,7 +33,7 @@ export default function DesignWork() {
             </div>
           );
           return (
-            <article key={d.id} className={`proj proj-dark${flip ? ' flip' : ''}`} style={{ top: 92 + i * 20, zIndex: i + 1 }}>
+            <article key={d.id} className={`proj proj-dark${flip ? ' flip' : ''}`} style={{ top: 88 + i * 14, zIndex: i + 1 }}>
               {flip ? <>{info}{shot}</> : <>{shot}{info}</>}
             </article>
           );

@@ -19,7 +19,7 @@ function AvailableTile({ reduce }) {
         />
         <span className="shadow" style={{ width: bob ? '55%' : '72%' }} />
       </div>
-      <p className="tile-big-text head">Open to full-time roles in Karachi</p>
+      <p className="tile-big-text head">Open to full-time &amp; freelance work</p>
     </div>
   );
 }
@@ -70,7 +70,7 @@ export default function Hero() {
           {tools.design.map((t) => <span key={t} className="chip chip-accent">{t}</span>)}
           {tools.code.map((t) => <span key={t} className="chip">{t}</span>)}
         </div>
-        <p className="small muted">BS Software Engineering · Usman Institute of Technology, 2025</p>
+        <p className="small muted">BS Software Engineering · Usman Institute of Technology (NED University), 2025</p>
       </div>
     </section>
   );
