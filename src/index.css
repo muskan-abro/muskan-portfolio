@@ -330,3 +330,17 @@ button, input, textarea { font: inherit; }
 
 /* Fields that sit straight in the form column should not stretch. */
 .modal form > .field { flex: none; }
+
+/* Laptop screens: keep the review form on one screen without scrolling. */
+@media (max-height: 820px) {
+  .modal { padding: 24px 28px; gap: 14px; border-radius: 22px; max-width: 560px; }
+  .modal form { gap: 14px !important; }
+  .modal h2 { font-size: 24px; }
+  .modal-close { width: 38px; height: 38px; }
+  .field input { height: 42px; }
+  .field textarea { height: 104px; }
+  .star-pick button { width: 34px; height: 34px; font-size: 20px; }
+  .modal .btn { height: 44px; }
+  .thanks { padding: 8px 0; gap: 12px; }
+  .thanks-char { width: 110px; }
+}

@@ -103,7 +103,7 @@ export default function ReviewModal({ onClose, onAdded }) {
               </div>
             </div>
             <label className="field">Your review
-              <textarea rows="6" required maxLength={MAX} placeholder="What was it like working with me? What did you like about the result?" value={feedback} onChange={(e) => setFeedback(e.target.value)} />
+              <textarea rows="5" required maxLength={MAX} placeholder="What was it like working with me? What did you like about the result?" value={feedback} onChange={(e) => setFeedback(e.target.value)} />
               <span className="hint" style={{ alignSelf: 'flex-end' }}>{feedback.length} / {MAX}</span>
             </label>
             {error && <p className="form-error" role="alert">{error}</p>}
