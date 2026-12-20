@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { addDoc, collection, Timestamp } from 'firebase/firestore';
 import { db } from '../firebase';
-import { CheckIcon, CloseIcon } from './Icons';
+import { CloseIcon } from './Icons';
 
 const MAX = 400;
 
@@ -49,7 +49,7 @@ export default function ReviewModal({ onClose, onAdded }) {
         if (!rating || err.code !== 'permission-denied') throw err;
         await addDoc(collection(db, 'feedbacks'), review);
       }
-      if (onAdded) onAdded({ id: `new-${Date.now()}`, name: review.name, feedback: review.feedback, rating: rating || null });
+      if (onAdded) onAdded({ id: `new-${Date.now()}`, name: review.name, feedback: review.feedback, rating: rating || 5 });
       setSent(true);
     } catch (err) {
       setError("Sorry, that didn't go through. Please try again, or email me instead.");
@@ -63,9 +63,9 @@ export default function ReviewModal({ onClose, onAdded }) {
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="rv-title">
         {sent ? (
           <div className="thanks">
-            <span className="thanks-icon"><CheckIcon size={34} width={2.6} /></span>
+            <img className="thanks-char" src="/images/portfolio/character.png" alt="" width="140" height="140" />
             <h2 id="rv-title" className="head">Thank you!</h2>
-            <p className="muted">Your review is now live on the site. I really appreciate it.</p>
+            <p className="muted">I really appreciate you taking the time to share this. It means a lot, and I'd love to work with you again.</p>
             <button type="button" className="btn btn-dark" style={{ marginTop: 8 }} onClick={onClose}>Back to the site</button>
           </div>
         ) : (

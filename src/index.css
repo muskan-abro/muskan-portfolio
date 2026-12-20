@@ -151,6 +151,13 @@ button, input, textarea { font: inherit; }
 .st-track { flex: none; width: 34px; height: 5px; border-radius: 99px; background: #E6DED3; overflow: hidden; }
 .st-track span { display: block; height: 100%; border-radius: 99px; background: #5B8C2A; transition: width .9s ease; }
 .st-status { flex: none; width: 8px; height: 5px; border-radius: 99px; transition: background .4s ease; }
+.st-reply { align-self: flex-start; width: 64%; padding: 8px 10px; border-radius: 10px 10px 10px 3px; background: #DCEDEB; display: flex; flex-direction: column; gap: 6px; transition: opacity .4s ease, transform .5s ease; }
+.st-swatches { display: flex; gap: 6px; }
+.st-swatches span { flex: 1 1 0; height: 26px; border-radius: 7px; border: 1.5px solid #0E5E5A; transition: background .5s ease; }
+.st-previews { display: flex; gap: 6px; }
+.st-previews span { flex: 1 1 0; height: 44px; border-radius: 8px; border: 1.5px dashed #B7AFA6; display: flex; align-items: center; justify-content: center; color: #D3CBC1; transition: background .5s ease, color .5s ease, border-color .5s ease; }
+.st-previews span.on { background: #DCEDEB; border: 1.5px solid #0E5E5A; color: #0E5E5A; }
+.st-foot { margin-top: auto; display: flex; flex-direction: column; gap: 5px; padding: 8px 6px 2px; }
 .st-input { margin-top: auto; display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border-radius: 10px; border: 1.5px solid #0E5E5A; background: #FFFFFF; }
 .st-sent { flex: none; width: 18px; height: 18px; border-radius: 99px; background: #0E5E5A; display: flex; align-items: center; justify-content: center; transition: opacity .4s ease, transform .4s ease; }
 
@@ -208,7 +215,8 @@ button, input, textarea { font: inherit; }
 .design-top .eyebrow { color: var(--mint); margin-bottom: 10px; letter-spacing: 0.1em; }
 .design-top h2 { margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
 .design-wrap { padding-bottom: 140px !important; }
-.design-top { margin-bottom: 12px; }
+.design-top { margin-bottom: 0; }
+.proj-dark:first-of-type { margin-top: 20px; }
 .proj-dark { background: #26262B; border-color: #38383F; color: #FAF7F2; box-shadow: 0 -12px 40px -20px rgba(0, 0, 0, .7); }
 .proj-dark .proj-num { color: var(--mint); }
 .proj-dark .stack { color: #FAF7F2; }
@@ -220,10 +228,10 @@ button, input, textarea { font: inherit; }
 
 /* ---------- Reviews ---------- */
 .reviews { padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 40px; }
-.review-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.review-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
 .review { flex: 1 1 300px; min-width: 0; margin: 0; border-radius: 24px; background: var(--surface); border: 1px solid var(--border); padding: 28px; display: flex; flex-direction: column; gap: 18px; }
 .review blockquote { margin: 0; font-size: 17px; }
-.review figcaption { margin-top: auto; font-size: 15px; }
+.review figcaption { font-size: 15px; }
 .review-skel { min-height: 220px; background: var(--soft); border: none; }
 .review-cta { flex: 1 1 100%; min-width: 0; border-radius: 24px; border: 2px dashed var(--border); padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
 .review-cta p { margin: 0; }
@@ -255,6 +263,8 @@ button, input, textarea { font: inherit; }
 [data-theme='dark'] .form-error { color: #F2B8B5; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
 .thanks { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 24px 0; }
+.thanks-char { width: 140px; height: auto; transform-origin: 50% 100%; animation: thanksBob 1.2s ease-in-out infinite; }
+@keyframes thanksBob { 50% { transform: translateY(-8px) rotate(-3deg); } }
 .thanks-icon { width: 72px; height: 72px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); display: flex; align-items: center; justify-content: center; }
 .thanks p { margin: 0; max-width: 400px; }
 
@@ -307,7 +317,7 @@ button, input, textarea { font: inherit; }
 /* ---------- Less motion for people who ask for it ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fa, .fb, .fc, .st-spin path, .marquee-track, .dot-live, .word-in { animation: none; }
+  .fa, .fb, .fc, .thanks-char, .st-spin path, .marquee-track, .dot-live, .word-in { animation: none; }
   .lift, .btn, .pill, .proj-shot img, .srow, .reveal { transition: none; }
   .reveal { opacity: 1; transform: none; }
 }

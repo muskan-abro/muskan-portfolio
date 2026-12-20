@@ -77,10 +77,23 @@ export default function StudioTile({ reduce }) {
             <Group c="#2F6FB5" w="34%" />
             <Item w="52%" />
             <Item w="60%" icon={<Branch />} />
+            <Group c="#5B8C2A" w="40%" />
+            <Item w="64%" icon={<Dot />} />
+            <Item w="48%" />
+            <div className="st-foot">
+              <Bar w="70%" c="#B7AFA6" h={4} />
+              <span className="st-track" style={{ width: '100%' }}><span style={{ width: done(4) ? '78%' : '46%' }} /></span>
+            </div>
           </div>
           <div className="st-main">
             <Bar w="62%" c="#1F1F23" h={7} />
             <div className="st-msg"><Bar w="90%" c="#7A746F" h={4} /><Bar w="62%" c="#7A746F" h={4} /></div>
+            <div className="st-swatches">
+              <span style={{ background: done(1) ? '#0E5E5A' : '#FFFFFF' }} />
+              <span style={{ background: done(1) ? '#6FD1C8' : '#FFFFFF', transitionDelay: '.15s' }} />
+              <span style={{ background: done(2) ? '#C98A4B' : '#FFFFFF' }} />
+              <span style={{ background: done(2) ? '#1F1F23' : '#FFFFFF', transitionDelay: '.15s' }} />
+            </div>
             <div className="st-tasks">
               <Task w="72%" done={done(1)} loading={!done(1)} />
               <Task w="58%" faded={!done(1)} done={done(2)} loading={done(1) && !done(2)} />
@@ -89,6 +102,16 @@ export default function StudioTile({ reduce }) {
             <div className="st-card">
               <FileRow w="82%" fill={done(2) ? '100%' : '0%'} status={done(2) ? green : empty} />
               <FileRow w="70%" fill={done(4) ? '100%' : done(3) ? '55%' : '0%'} status={done(4) ? green : done(3) ? '#D9534F' : empty} />
+            </div>
+            <div className="st-previews">
+              {[0, 1, 2].map((i) => (
+                <span key={i} className={done(3 + (i > 1 ? 1 : 0)) ? 'on' : ''} style={{ transitionDelay: `${i * 0.15}s` }}>
+                  <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="5" cy="4" r="2" fill="currentColor" /><path d="M1 13l5-5 3 3 3-4 5 6z" fill="currentColor" /></svg>
+                </span>
+              ))}
+            </div>
+            <div className="st-reply" style={{ opacity: done(4) ? 1 : 0, transform: `translateY(${done(4) ? 0 : 6}px)` }}>
+              <Bar w="88%" c="#0E5E5A" h={4} /><Bar w="56%" c="#0E5E5A" h={4} />
             </div>
             <div className="st-input">
               <span style={{ flex: '1 1 auto', minWidth: 0 }}>

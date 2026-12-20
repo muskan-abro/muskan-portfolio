@@ -40,7 +40,8 @@ export default function Reviews() {
             id: r.id,
             name: r.name || 'Client',
             feedback: String(r.feedback).trim(),
-            rating: Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5 ? r.rating : null,
+            // Older reviews were saved before stars existed, so they show 5 stars for now.
+            rating: Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5 ? r.rating : 5,
           }));
         // Offline, Firebase answers from an empty cache: show the saved reviews instead.
         if (alive) setReviews(list.length === 0 && snap.metadata.fromCache ? FALLBACK : list);
@@ -64,7 +65,7 @@ export default function Reviews() {
           ? [0, 1, 2].map((i) => <div key={i} className="review review-skel" aria-hidden="true" />)
           : reviews.map((r) => (
             <figure key={r.id} className="review lift">
-              {r.rating && <Stars n={r.rating} />}
+              <Stars n={r.rating || 5} />
               <blockquote>“{r.feedback.replace(/^["“]+|["”]+$/g, '')}”</blockquote>
               <figcaption><b>{r.name}</b></figcaption>
             </figure>
