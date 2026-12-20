@@ -346,7 +346,9 @@ button, input, textarea { font: inherit; }
 }
 
 /* Stacked cards: never taller than the screen, so the bottom isn't cut off while stacking. */
-.proj-shot img { max-height: calc(100vh - 250px); }
+/* Shrink the picture's width (not crop it) so the full image always fits. */
+.proj-shot { max-width: calc((100vh - 250px) * 1.6); }
+.dshot { max-width: calc((100vh - 250px) * 1.28); }
 @media (max-height: 820px) {
   .proj { padding: 20px 24px; gap: 24px; }
   .proj-info { gap: 10px; }
